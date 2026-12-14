@@ -1,6 +1,8 @@
 # PDF翻訳(pdf2zh)のGUIをDockerで動かす。
 #   docker compose up -d  →  http://127.0.0.1:7860
 # 【要変更】OLLAMA_HOST（翻訳サーバーのアドレス）・OLLAMA_MODEL
+# 【注意】当社が実機で確かめたのは venv の形です。この Docker の形は確かめていません。
+#         公式イメージの中は公式のままで、依存の固定（docs/01）と think=False の修正（docs/03）は入っていません。
 # 【注意】pdf2zh のGUIに認証はありません。社外に開く場合は必ず前段で認証を掛けてください
 #         （templates/nginx-pdf2zh.conf）
 services:
@@ -12,7 +14,7 @@ services:
       - "127.0.0.1:7860:7860"
     environment:
       # ローカルLLMで翻訳する場合（推奨）。文書は社外に出ません
-      - OLLAMA_HOST=http://192.168.0.10:11434
+      - OLLAMA_HOST=http://ollama.example.local:11434
       - OLLAMA_MODEL=gemma3:12b
       # クラウドAPIを使う場合はここに。値は .env から読ませ、この行に直接書かない
       # - DEEPL_AUTH_KEY=${DEEPL_AUTH_KEY}

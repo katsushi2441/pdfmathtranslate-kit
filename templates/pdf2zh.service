@@ -1,6 +1,8 @@
 # PDF翻訳(pdf2zh)のGUIを社内向けに常駐させる
 # 置き場所: ~/.config/systemd/user/pdf2zh.service
 #   systemctl --user daemon-reload && systemctl --user enable --now pdf2zh
+#   loginctl enable-linger "$USER"   # ログアウトしても止まらないようにする
+# 【注意】GUI は 0.0.0.0:7860 で待ち受けます。ファイアウォールで 7860 番を外から受けないこと（docs/06-serve.md）
 # 【要変更】WorkingDirectory・ExecStart のパス、EnvironmentFile
 [Unit]
 Description=PDF Translation (pdf2zh) Web UI

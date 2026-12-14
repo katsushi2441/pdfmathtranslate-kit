@@ -47,4 +47,6 @@ mkdir -p out
 
 `out/sample-mono.pdf`（日本語のみ）と `out/sample-dual.pdf`（対訳）ができれば成功です。
 
+> `-s google` は文書の本文を Google 翻訳に送ります（`-s` を省いても Google です）。この確認には、社外に出してよい公開のPDF（公開論文など）を使ってください。社外に出せない文書で試すときは、翻訳エンジンを決めてから（`02-translation-service.md`）`-s ollama` か `-s argos` で試します。
+
 > **出力先ディレクトリは自動で作られません。** `-o out` を指定する場合、`out` が無いと翻訳処理を全部終えた後に `FileNotFoundError` で落ちます。長い文書だと数分が無駄になるので、`mkdir -p` を先に実行してください。同梱のスクリプトはこれを含めています。

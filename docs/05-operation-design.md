@@ -8,10 +8,17 @@
 
 同じ製品名が「トランス」「変圧器」「Transformer」と揺れると、読み手が混乱します。実務では次の2段構えにします。
 
-1. **翻訳させない語を除外する**（`-f` の正規表現。型番・製品名・社名）
-2. **訳語を決めておく**（`templates/03-用語集.md`）。ローカルLLMを使う場合、プロンプトに用語集を差し込む運用ができます
+1. **翻訳させない語を決める**（型番・製品名・社名。`templates/03-用語集.md` の「訳さない語」）
+2. **訳語を決めておく**（同じく「訳語を固定する語」）
 
-`pdf2zh` はカスタムプロンプトに対応しています（Ollama・OpenAI 等のLLM系エンジンのみ）。用語集を渡す例は `scripts/translate_with_glossary.sh` を参照してください。
+`pdf2zh` はカスタムプロンプト（`--prompt`）に対応しています（Ollama・OpenAI 等のLLM系エンジンのみ）。`scripts/translate_with_glossary.sh` が用語集の2つの表を読んでプロンプトに差し込みます。差し込む中身は、翻訳せずに確かめられます。
+
+```bash
+DRY_RUN=1 bash scripts/translate_with_glossary.sh input/doc.pdf output
+bash scripts/translate_with_glossary.sh input/doc.pdf output templates/03-用語集.md
+```
+
+> `-f`（`--vfont`）は数式のフォント名の指定で、語を除外するものではありません（`04-japanese.md`）。
 
 ## 一括処理
 

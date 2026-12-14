@@ -27,7 +27,7 @@ cat <<'MSG'
 1. 翻訳エンジンを決める      → docs/02-translation-service.md
 2. ローカルLLMを使うなら     → docs/03-local-llm.md
    （思考型モデルなら think=False の修正を必ず当てる）
-   python3 scripts/patch_ollama_think.py .venv/lib/python3.10/site-packages/pdf2zh/translator.py
-3. 1ページで試す
-   mkdir -p out && .venv/bin/pdf2zh sample.pdf -li en -lo ja -p 1 -o out
+   python3 scripts/patch_ollama_think.py .venv
+3. 1ページで試す（-s を付けないと Google 翻訳に送られます。社外に出せない文書なら -s ollama か -s argos）
+   mkdir -p out && .venv/bin/pdf2zh sample.pdf -li en -lo ja -s ollama -p 1 -o out
 MSG

@@ -17,7 +17,7 @@ ollama pull gemma3:12b      # 例。日本語の品質が実用水準のモデ�
 ## 2. pdf2zh から接続する
 
 ```bash
-export OLLAMA_HOST="http://192.168.0.10:11434"   # 翻訳サーバーのアドレス
+export OLLAMA_HOST="http://<翻訳サーバーのアドレス>:11434"
 export OLLAMA_MODEL="gemma3:12b"
 mkdir -p out
 pdf2zh doc.pdf -li en -lo ja -s ollama -t 4 -o out
@@ -43,9 +43,11 @@ pdf2zh doc.pdf -li en -lo ja -s ollama -t 4 -o out
 同梱の `scripts/patch_ollama_think.py` を実行すると、pdf2zh の Ollama 接続部分に `think=False` を追加します。
 
 ```bash
-python3 scripts/patch_ollama_think.py .venv/lib/python3.10/site-packages/pdf2zh/translator.py
-# → patched: ... (backup: .bak)
+python3 scripts/patch_ollama_think.py .venv
+# → patched: .venv/lib/python3.10/site-packages/pdf2zh/translator.py (backup: .bak)
 ```
+
+venv のフォルダを渡すと、中の `pdf2zh/translator.py` を探して当てます（Python の版でフォルダ名が `python3.10`・`python3.12` と変わるため）。当て済みなら `already patched` と出て何もしません。
 
 `.bak` が残るので、pdf2zh を更新したら当て直してください（更新で上書きされます）。思考型でないモデルを使う場合は不要です。
 

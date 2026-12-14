@@ -27,8 +27,8 @@ docker-compose.yml
 
 ```bash
 bash scripts/setup.sh .
-export OLLAMA_HOST="http://<翻訳サーバー>:11434" OLLAMA_MODEL="gemma3:12b"
-python3 scripts/patch_ollama_think.py .venv/lib/python3.10/site-packages/pdf2zh/translator.py
+export OLLAMA_HOST="http://<翻訳サーバーのアドレス>:11434" OLLAMA_MODEL="gemma3:12b"
+python3 scripts/patch_ollama_think.py .venv
 mkdir -p out
 .venv/bin/pdf2zh sample.pdf -li en -lo ja -s ollama -p 1 -o out
 python3 scripts/check_quality.py out/sample-mono.pdf --source sample.pdf

@@ -32,19 +32,32 @@ INFO: use font: /home/<user>/.cache/babeldoc/fonts/SourceHanSerifJP-Regular.ttf
 ```bash
 pdf2zh doc.pdf -li en -lo ja -p 3 -o out       # 3ページ目だけ
 pdf2zh doc.pdf -li en -lo ja -p 1,3,5 -o out   # 1・3・5ページ目
+pdf2zh doc.pdf -li en -lo ja -p 1-3 -o out     # 1〜3ページ目（範囲はハイフン）
 ```
 
-**`-p 3` は「3ページ目だけ」で、「1〜3ページ」ではありません**。当社は最初これを取り違えて、速度の測定をやり直しました。長い文書を本番で流す前に、代表的な1ページで訳語と体裁を確認する使い方が有効です。
+**`-p 3` は「3ページ目だけ」で、「1〜3ページ」ではありません**。範囲は `-p 1-3` のようにハイフンでつなぎます（pdf2zh 1.9.11 のコードで確認）。当社は最初これを取り違えて、速度の測定をやり直しました。長い文書を本番で流す前に、代表的な1ページで訳語と体裁を確認する使い方が有効です。
 
 ## 翻訳しない語を指定する
 
-製品名・型番・社名など、訳してほしくない語は正規表現で除外できます。
+製品名・型番・社名など、訳してほしくない語は、用語集の「訳さない語」に書き、`scripts/translate_with_glossary.sh` でLLMへの指示に差し込みます（LLM系エンジンのみ。`05-operation-design.md`）。
+
+## 数式の判定を調整する（-f・-c）
+
+pdf2zh は、フォント名と文字の種類で「ここは数式」と判定し、その部分を訳さずに残します。
+
+- `-f`（`--vfont`）: 数式として扱う**フォント名**の正規表現
+- `-c`（`--vchar`）: 数式として扱う**文字**（1文字ずつ）の正規表現
+
+どちらも語や文を指定するものではありません。また、**指定すると既定の判定が置き換わります**（足されるのではありません）。pdf2zh 1.9.11 の既定のフォント名の判定は次のとおりなので、足したいときはこれに `|` でつないで書きます。
 
 ```bash
-pdf2zh doc.pdf -li en -lo ja -f "(MS.*|Fig\..*)" -o out
+# 既定（converter.py の vflag）
+#   (CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math)
+# 例: 既定に「Cambria Math 系」を足す
+pdf2zh doc.pdf -li en -lo ja -f "(CM[^R]|MS.M|XY|MT|BL|RM|EU|LA|RS|LINE|LCIRCLE|TeX-|rsfs|txsy|wasy|stmary|.*Mono|.*Code|.*Ital|.*Sym|.*Math|Cambria.*)" -o out
 ```
 
-`-f` は数式として扱うフォント名の正規表現、`-c` は数式として扱う文字の指定です。数式が翻訳されてしまう場合、逆に本文が数式と判定されて訳されない場合は、ここを調整します。
+PDFの中のフォント名は `pdffonts doc.pdf` で見られます。数式が翻訳されてしまう場合は、その数式のフォント名を足します。逆に本文が数式と判定されて訳されない場合は、本文のフォントに当たっているパターンを外します。
 
 ## 保たれるもの・崩れるもの
 

@@ -5,14 +5,27 @@ gemma4 のような思考型モデルは、指定が無いと隠れた推論ト�
 num_predict を食い潰し、遅くなる・応答が空になることがある。
 pdf2zh 1.9.11 の OllamaTranslator は think を渡さないので、ここで足す。
 
-  python3 scripts/patch_ollama_think.py .venv/lib/python3.10/site-packages/pdf2zh/translator.py
-"""
-import re, sys, shutil
+  python3 scripts/patch_ollama_think.py .venv
+  python3 scripts/patch_ollama_think.py <translator.py のパス>
 
-path = sys.argv[1] if len(sys.argv) > 1 else "translator.py"
+venv のフォルダを渡すと、中の lib/python3.*/site-packages/pdf2zh/translator.py を探す
+（Python の版でフォルダ名が変わるため。3.10 なら python3.10、3.12 なら python3.12）。
+"""
+import glob, os, sys, shutil
+
+arg = sys.argv[1] if len(sys.argv) > 1 else ".venv"
+if os.path.isdir(arg):
+    found = sorted(glob.glob(os.path.join(arg, "lib", "python3*", "site-packages", "pdf2zh", "translator.py")))
+    if len(found) != 1:
+        print(f"NG: {arg} の中に pdf2zh/translator.py が {len(found)} 個あります（1個のはず）: {found}")
+        sys.exit(1)
+    path = found[0]
+else:
+    path = arg
+
 src = open(path, encoding="utf-8").read()
 if "think=False" in src:
-    print("already patched"); sys.exit(0)
+    print("already patched:", path); sys.exit(0)
 old = """        response = self.client.chat(
             model=self.model,
             messages=self.prompt(text, self.prompt_template),
